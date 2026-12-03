@@ -124,4 +124,4 @@ This repository does not deploy resources automatically. Review the policies, se
 
 ## License
 
-See [LICENSE](LICENSE). Replace the copyright holder placeholder before publishing if you want your name on the license.
+See [LICENSE](LICENSE). 
