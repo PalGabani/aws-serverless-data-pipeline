@@ -1,0 +1,3 @@
+# boto3 is included in supported AWS Lambda Python runtimes.
+# Install locally only when running the handler outside Lambda.
+boto3>=1.34,<2

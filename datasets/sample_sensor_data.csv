@@ -1,0 +1,6 @@
+device_id,recorded_at,temperature_c,humidity_pct,occupancy_detected,zone
+sensor-001,2026-11-01T09:00:00Z,22.4,41.2,false,lab-a
+sensor-002,2026-11-01T09:05:00Z,22.8,40.9,true,lab-a
+sensor-003,2026-11-01T09:10:00Z,23.1,42.0,true,lab-b
+sensor-004,2026-11-01T09:15:00Z,22.7,43.5,false,lab-b
+sensor-005,2026-11-01T09:20:00Z,22.9,41.7,true,lab-a

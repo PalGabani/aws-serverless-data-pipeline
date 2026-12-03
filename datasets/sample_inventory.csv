@@ -1,0 +1,6 @@
+sku,product_name,warehouse,quantity,reorder_level,unit_price,currency
+SKU-1001,Reusable Bottle,Mumbai,84,20,12.50,USD
+SKU-1002,Notebook,Delhi,17,25,3.75,USD
+SKU-1003,Desk Lamp,Bengaluru,42,10,19.99,USD
+SKU-1004,USB-C Cable,Chennai,9,15,7.25,USD
+SKU-1005,Travel Mug,Hyderabad,31,12,14.00,USD

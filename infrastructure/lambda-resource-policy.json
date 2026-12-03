@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Id": "AllowS3InvokeCSVFileProcessor",
+  "Statement": [
+    {
+      "Sid": "AllowS3BucketToInvokeProcessor",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "s3.amazonaws.com"
+      },
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:CSVFileProcessor",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "ACCOUNT_ID"
+        },
+        "ArnLike": {
+          "AWS:SourceArn": "arn:aws:s3:::raw-data-ingestion-2026"
+        }
+      }
+    }
+  ]
+}

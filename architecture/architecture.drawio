@@ -1,0 +1,48 @@
+<mxfile host="app.diagrams.net" modified="2026-12-03T05:30:00.000Z" agent="Copilot" version="24.7.17">
+  <diagram id="serverless-pipeline" name="AWS Serverless Pipeline">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="IAM user&#xa;uploads CSV" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3&#xa;Private input bucket&#xa;CSV ObjectCreated event" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="200" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" value="AWS Lambda&#xa;CSVFileProcessor&#xa;Counts rows, columns, bytes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="200" width="270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" value="Amazon CloudWatch&#xa;Processing logs&#xa;Runtime metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="100" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb" value="Amazon DynamoDB&#xa;FileProcessingMetadata&#xa;Partition key: file_name" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="320" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="upload" value="1. Upload CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=15;" edge="1" parent="1" source="user" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="trigger" value="2. ObjectCreated event" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=15;" edge="1" parent="1" source="s3" target="lambda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read" value="3. GetObject (CSV)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=15;strokeColor=#82b366;" edge="1" parent="1" source="lambda" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625" y="380" />
+              <mxPoint x="445" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="logs" value="4. Logs and metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=15;strokeColor=#b85450;" edge="1" parent="1" source="lambda" target="cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="write" value="5. PutItem (metadata)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=15;strokeColor=#9673a6;" edge="1" parent="1" source="lambda" target="ddb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" value="AWS IAM security boundary&#xa;Human user policy authorizes setup and upload | Lambda execution role permits S3 read, DynamoDB write, and logs | Lambda resource policy permits the configured S3 bucket to invoke the function&#xa;Enable MFA for human identities; scope permissions to your own resources." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="1210" height="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,198 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ConsoleResourceDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets",
+        "s3:GetAccountPublicAccessBlock",
+        "lambda:ListFunctions",
+        "lambda:GetAccountSettings",
+        "lambda:ListEventSourceMappings",
+        "dynamodb:ListTables",
+        "logs:DescribeLogGroups",
+        "iam:ListRoles",
+        "iam:ListPolicies",
+        "iam:ListUsers",
+        "iam:GetAccountSummary",
+        "cloudwatch:GetMetricData",
+        "cloudwatch:GetMetricStatistics",
+        "cloudwatch:ListMetrics"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ManageAssignmentBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:GetBucket*",
+        "s3:ListBucket",
+        "s3:GetEncryptionConfiguration",
+        "s3:PutEncryptionConfiguration",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:PutBucketOwnershipControls",
+        "s3:PutBucketNotification"
+      ],
+      "Resource": "arn:aws:s3:::raw-data-ingestion-2026"
+    },
+    {
+      "Sid": "ManageAssignmentCSVFiles",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::raw-data-ingestion-2026/*.csv"
+    },
+    {
+      "Sid": "ManageAssignmentLambda",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateFunction",
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration",
+        "lambda:UpdateFunctionCode",
+        "lambda:UpdateFunctionConfiguration",
+        "lambda:AddPermission",
+        "lambda:RemovePermission",
+        "lambda:GetPolicy",
+        "lambda:ListVersionsByFunction",
+        "lambda:ListAliases",
+        "lambda:ListTags",
+        "lambda:GetFunctionConcurrency",
+        "lambda:ListFunctionEventInvokeConfigs",
+        "lambda:GetRuntimeManagementConfig"
+      ],
+      "Resource": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:CSVFileProcessor"
+    },
+    {
+      "Sid": "ManageAssignmentMetadataTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:CreateTable",
+        "dynamodb:DescribeTable",
+        "dynamodb:Scan",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:ListTagsOfResource",
+        "dynamodb:DescribeContinuousBackups",
+        "dynamodb:DescribeTimeToLive"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/FileProcessingMetadata"
+    },
+    {
+      "Sid": "InspectProcessingLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents",
+        "logs:PutRetentionPolicy"
+      ],
+      "Resource": [
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/aws/lambda/CSVFileProcessor",
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/aws/lambda/CSVFileProcessor:*"
+      ]
+    },
+    {
+      "Sid": "PassOnlyAssignmentExecutionRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/AssignmentLambdaExecutionRole",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "lambda.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "InspectAssignmentExecutionRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRolePolicies"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/AssignmentLambdaExecutionRole"
+    },
+    {
+      "Sid": "InspectOwnIAMUser",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetUser",
+        "iam:ListAttachedUserPolicies",
+        "iam:ListUserPolicies",
+        "iam:ListGroupsForUser",
+        "iam:ListAccessKeys",
+        "iam:ListMFADevices",
+        "iam:ChangePassword",
+        "iam:GetLoginProfile"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:user/Assignment"
+    },
+    {
+      "Sid": "InspectAssignmentPolicies",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion",
+        "iam:ListPolicyVersions"
+      ],
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:policy/AssignmentUserPolicy",
+        "arn:aws:iam::ACCOUNT_ID:policy/AssignmentLambdaExecutionPolicy"
+      ]
+    },
+    {
+      "Sid": "InspectDynamoDBScalingDetails",
+      "Effect": "Allow",
+      "Action": [
+        "application-autoscaling:DescribeScalingPolicies",
+        "application-autoscaling:DescribeScalableTargets",
+        "application-autoscaling:DescribeScalingActivities"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "QueryAssignmentLambdaLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:StartQuery",
+        "logs:GetQueryResults",
+        "logs:GetLogGroupFields",
+        "logs:GetLogRecord"
+      ],
+      "Resource": [
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/aws/lambda/CSVFileProcessor",
+        "arn:aws:logs:ap-south-1:ACCOUNT_ID:log-group:/aws/lambda/CSVFileProcessor:*"
+      ]
+    },
+    {
+      "Sid": "TestAndInspectAssignmentLambda",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:InvokeFunction",
+        "lambda:ListProvisionedConcurrencyConfigs"
+      ],
+      "Resource": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:CSVFileProcessor"
+    },
+    {
+      "Sid": "InspectCloudWatchFieldIndexes",
+      "Effect": "Allow",
+      "Action": "logs:DescribeFieldIndexes",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    }
+  ]
+}
